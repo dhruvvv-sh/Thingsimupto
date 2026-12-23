@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#0b0e0d">
+  <title>Currently, Dhruv</title>
+  <style>
+    * { box-sizing: border-box; }
+    html { background: #0b0e0d; }
+    body { margin: 0; background: #0b0e0d; color: #fbfadd; font-family: Arial, Helvetica, sans-serif; }
+    a { color: inherit; }
+    a:focus-visible { outline: 2px solid currentColor; outline-offset: 6px; }
+    nav { position: absolute; z-index: 2; top: 2rem; right: clamp(1.5rem, 6vw, 6rem); }
+    .back { display: inline-block; text-decoration: none; border: 1px solid #fbfadd; border-radius: 3rem; padding: .8rem 1.1rem; font-size: .75rem; font-weight: 800; letter-spacing: .13em; text-transform: uppercase; }
+    .hero, .chapter, .ending { position: relative; min-height: 100svh; padding: clamp(6rem, 10vw, 9rem) clamp(1.5rem, 8vw, 8rem); display: flex; flex-direction: column; justify-content: center; overflow: hidden; }
+    .eyebrow, .chapter-label, .scroll-cue { font-size: .75rem; font-weight: 800; letter-spacing: .15em; text-transform: uppercase; }
+    .eyebrow { color: #c8fa69; }
+    h1, h2, p { margin: 0; }
+    h1, h2 { font-family: "Arial Black", Impact, sans-serif; letter-spacing: -.075em; }
+    h1 { position: relative; z-index: 1; margin-top: 1.3rem; font-size: clamp(4.5rem, 13vw, 12rem); line-height: .83; text-transform: uppercase; }
+    h1 span { display: block; }
+    h1 .heading-accent { color: #c8fa69; transform: rotate(-3deg); transform-origin: left center; }
+    .intro { max-width: 38rem; margin-top: 2.5rem; color: #d0d1bd; font-size: clamp(1.1rem, 2vw, 1.5rem); line-height: 1.5; }
+    .scroll-cue { margin-top: 3rem; color: #a5aa96; }
+    .hero::before { content: ''; position: absolute; width: min(48vw, 34rem); aspect-ratio: 1; right: -8%; top: 15%; border: 1px solid #c8fa6940; border-radius: 50%; box-shadow: 0 0 0 3rem #c8fa6908, 0 0 0 6rem #c8fa6908; pointer-events: none; }
+    .hero::after { content: '✦'; position: absolute; right: 20%; bottom: 18%; color: #a9a1ff; font-size: clamp(2rem, 5vw, 5rem); }
+    .hero-spark { position: absolute; top: 20%; right: 9%; font-size: clamp(4rem, 10vw, 10rem); color: #ff8eb3; }
+    .chapter { border-top: 1px solid #3c4039; }
+    .chapter::before { content: ''; position: absolute; width: clamp(15rem, 38vw, 38rem); aspect-ratio: 1; right: -5%; top: 50%; transform: translateY(-50%) rotate(-18deg); border: 1px solid var(--accent); border-radius: 50%; opacity: .23; box-shadow: 0 0 0 2rem #ffffff06, 0 0 0 4rem #ffffff06; pointer-events: none; }
+    .chapter:nth-child(even)::before { right: auto; left: -8%; }
+    .chapter::after { content: '✦  ·  ✦'; position: absolute; right: clamp(1.5rem, 6vw, 6rem); top: 3rem; color: var(--accent); font-size: 1rem; letter-spacing: .5em; opacity: .7; }
+    .chapter-content { position: relative; z-index: 1; max-width: 57rem; }
+    .chapter-label { display: inline-block; color: var(--accent); border: 1px solid currentColor; border-radius: 3rem; padding: .65rem .9rem; }
+    .chapter h2 { text-wrap: balance; margin-top: 1.5rem; font-size: clamp(3.7rem, 9vw, 9rem); line-height: .9; }
+    .chapter p { max-width: 33rem; margin-top: 2rem; color: #d0d1bd; font-size: clamp(1.15rem, 2vw, 1.45rem); line-height: 1.6; }
+    .status, .card-link { display: inline-block; margin-top: 2.5rem; font-size: .9rem; font-weight: 800; }
+    .status { color: var(--accent); }
+    .card-link { padding: 1rem 1.3rem; border-radius: 4rem; background: var(--accent); color: #0b0e0d; text-decoration: none; }
+    .card-link:hover { background: #fbfadd; }
+    .chapter-art { position: absolute; right: 8%; bottom: 10%; color: var(--accent); font-size: clamp(8rem, 25vw, 23rem); line-height: 1; opacity: .85; pointer-events: none; }
+    .chapter:nth-child(even) .chapter-content { margin-left: auto; }
+    .chapter:nth-child(even) .chapter-art { right: auto; left: 7%; opacity: .5; }
+    .film { --accent: #c8fa69; } .video { --accent: #ff8eb3; background: #161411; } .projects { --accent: #a9a1ff; } .recording { --accent: #ffad75; background: #161411; } .reading { --accent: #c8fa69; } .research { --accent: #a9a1ff; } .music { --accent: #1ed760; background: #161411; } .thoughts { --accent: #ff8eb3; }
+    .ending::before, .ending::after { position: absolute; font-size: clamp(3rem, 8vw, 7rem); pointer-events: none; }
+    .ending::before { content: '✳'; color: #ff8eb3; left: 10%; top: 20%; }
+    .ending::after { content: '✦'; color: #a9a1ff; right: 12%; bottom: 20%; }
+    .ending { min-height: 60svh; align-items: center; text-align: center; border-top: 1px solid #3c4039; }
+    .ending p { font-family: "Arial Black", Impact, sans-serif; font-size: clamp(2.5rem, 6vw, 6rem); line-height: 1; letter-spacing: -.06em; }
+    .ending a { margin-top: 2rem; color: #c8fa69; font-weight: 800; text-underline-offset: .3em; }
+    .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; border: 0; }
+    @media (max-width: 650px) { nav { top: 1.25rem; } .hero-spark { top: 16%; right: 7%; } .chapter-art { right: 5%; bottom: 7%; font-size: 9rem; opacity: .35; } .chapter:nth-child(even) .chapter-art { left: auto; right: 5%; opacity: .3; } .chapter:nth-child(even) .chapter-content { margin-left: 0; } }
+  </style>
+</head>
+<body>
+  <nav aria-label="Main navigation"><a class="back" href="next.html">← Go back</a></nav>
+  <main>
+    <header class="hero">
+      <span class="hero-spark" aria-hidden="true">✳</span>
+      <h1 aria-label="Currently curious!"><span class="scramble-word" aria-hidden="true">Currently</span><span class="scramble-word heading-accent" aria-hidden="true">curious!</span></h1>
+      <p class="intro">A growing collection of what I'm watching, making, and spending my time on.</p>
+      <p class="scroll-cue">Scroll to explore ↓</p>
+    </header>
+    <section class="chapter film"><div class="chapter-content"><span class="chapter-label">01 / On screen</span><h2>Film diary.</h2><p>Movies I'm watching and thinking about, over on Letterboxd.</p><a class="card-link" href="https://letterboxd.com/osuvox/" target="_blank" rel="noopener noreferrer">Explore my Letterboxd ↗ <span class="sr-only">(opens in a new tab)</span></a></div><span class="chapter-art" aria-hidden="true">✦</span></section>
+    <section class="chapter video"><div class="chapter-content"><span class="chapter-label">02 / Watching</span><h2>Down the YouTube rabbit hole.</h2><p>The videos and ideas I've been watching lately.</p><span class="status">More coming soon ✳</span></div><span class="chapter-art" aria-hidden="true">↗</span></section>
+    <section class="chapter projects"><div class="chapter-content"><span class="chapter-label">03 / Making</span><h2>Projects in motion.</h2><p>A look at the things I'm working on and where they're headed.</p><a class="card-link" href="https://github.com/dhruvvv-sh" target="_blank" rel="noopener noreferrer">Explore my GitHub ↗ <span class="sr-only">(opens in a new tab)</span></a></div><span class="chapter-art" aria-hidden="true">✳</span></section>
+    <section class="chapter recording"><div class="chapter-content"><span class="chapter-label">04 / Notes</span><h2>Notes from the process.</h2><p>Notes from my projects and the things I’m learning along the way.</p><span class="status">More coming soon ✳</span></div><span class="chapter-art" aria-hidden="true">✎</span></section>
+    <section class="chapter research"><div class="chapter-content"><span class="chapter-label">Research / Reading</span><h2>Papers on my mind.</h2><p>A collection of research papers I’m currently exploring.</p><a class="card-link" href="research.html">Explore the reading list ↗</a></div><span class="chapter-art" aria-hidden="true">✺</span></section>
+    <section class="chapter reading"><div class="chapter-content"><span class="chapter-label">05 / Reading</span><h2>Essays on my mind.</h2><p>The essays I'm currently reading and the ideas I keep coming back to.</p><span class="status">More coming soon ✳</span></div><span class="chapter-art" aria-hidden="true">✎</span></section>
+    <section class="chapter music"><div class="chapter-content"><span class="chapter-label">06 / Listening</span><h2>In my ears.</h2><p>Find me and explore my music on Spotify.</p><a class="card-link" href="https://open.spotify.com/user/zzsbagq0mt0ndx29ld50kv68n" target="_blank" rel="noopener noreferrer">Explore my Spotify ↗ <span class="sr-only">(opens in a new tab)</span></a></div><span class="chapter-art" aria-hidden="true">♪</span></section>
+    <section class="chapter thoughts"><div class="chapter-content"><span class="chapter-label">Thoughts</span><h2>Just my thoughts.</h2><p>A place for ideas, questions, and things on my mind.</p><span class="status">More coming soon ✳</span></div><span class="chapter-art" aria-hidden="true">☁</span></section>
+    <footer class="ending"><p>More to come. <span aria-hidden="true">✿</span></p><a href="next.html">Back to about me ↗</a></footer>
+  </main>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+  <script>
+    if (window.gsap && window.ScrollTrigger) {
+      gsap.registerPlugin(ScrollTrigger);
+      gsap.matchMedia().add('(prefers-reduced-motion: no-preference)', () => {
+        const words = [...document.querySelectorAll('.scramble-word')];
+        const originals = words.map((word) => word.textContent);
+        const characters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+        let scrambleTimer;
+        const scramble = () => {
+          let frame = 0;
+          clearInterval(scrambleTimer);
+          scrambleTimer = setInterval(() => {
+            words.forEach((word, index) => {
+              word.textContent = [...originals[index]].map((letter, position) => {
+                if (!/[a-z]/i.test(letter) || position < frame / 3) return letter;
+                const random = characters[Math.floor(Math.random() * characters.length)];
+                return letter === letter.toLowerCase() ? random.toLowerCase() : random;
+              }).join('');
+            });
+            frame += 1;
+            if (frame > Math.max(...originals.map((word) => word.length)) * 3) clearInterval(scrambleTimer);
+          }, 55);
+        };
+        const repeatTimer = setInterval(scramble, 4500);
+        gsap.timeline({ defaults: { ease: 'power3.out' } })
+          .from('h1', { y: 60, autoAlpha: 0, duration: .9, ease: 'back.out(1.3)' }, '-=.2')
+          .from('.intro, .scroll-cue', { y: 20, autoAlpha: 0, duration: .6, stagger: .1 }, '-=.5')
+          .from('.hero-spark', { scale: 0, rotation: -100, autoAlpha: 0, duration: 1, ease: 'elastic.out(1, .5)' }, '-=.7');
+        document.querySelectorAll('.chapter').forEach((chapter) => {
+          gsap.from(chapter.querySelector('.chapter-content'), {
+            y: 70, autoAlpha: 0, duration: .85, ease: 'power3.out',
+            scrollTrigger: { trigger: chapter, start: 'top 75%', once: true }
+          });
+          gsap.from(chapter.querySelector('.chapter-art'), {
+            y: 90, rotation: -35, scale: .7, autoAlpha: 0, duration: 1, ease: 'back.out(1.5)',
+            scrollTrigger: { trigger: chapter, start: 'top 70%', once: true }
+          });
+        });
+        return () => {
+          clearInterval(repeatTimer);
+          clearInterval(scrambleTimer);
+          words.forEach((word, index) => { word.textContent = originals[index]; });
+        };
+      });
+    }
+  </script>
+</body>
+</html>
